@@ -26,14 +26,11 @@ end
 To use the assertion you need to register the assertion and define helper function and make it available in you spec. There is `ESpec.register_assertions/1` which register ESpec assertions. It accepts a list of `{:key, Module}` pairs. Let's continue the example:
 ```elixir
 defmodule MyCustomAssertions do
-
-  defmacro __using__(_arg) do
-    quote do
-      def be_divisor_of(number), do: {:be_divisor_of, number}
-    end
-  end	
+  
+  def be_divisor_of(number), do: {:be_divisor_of, number}	
 
   ESpec.register_assertions([be_divisor_of: BeDivisorOfAssertion])
+
 end
 ```
 So we registered the new assertion and create the helper `be_divisor_of` the helper should return `{:key, data}`. `:key` will be used to find registered assertion, and data will be send to it.
@@ -41,7 +38,7 @@ So, now you can use the custom assertion inside your specs:
 ```elixir
 defmodule CustomAssertionSpec do
   use ESpec
-  use CustomAssertions
+  import CustomAssertions
 
   subject 3
   it do: should be_divisor_of(6)
