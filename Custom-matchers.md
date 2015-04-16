@@ -23,17 +23,12 @@ defmodule BeDivisorOfAssertion do
   end
 end
 ```
-To use the assertion you need to register the assertion and define helper function and make it available in you spec. There is `ESpec.register_assertions/1` which register ESpec assertions. It accepts a list of `{:key, Module}` pairs. Let's continue the example:
+To use the assertion you need to define helper function and make it available in you spec. The function should return a tuple `{module, args}`:
 ```elixir
 defmodule MyCustomAssertions do
-  
-  def be_divisor_of(number), do: {:be_divisor_of, number}	
-
-  ESpec.register_assertions([be_divisor_of: BeDivisorOfAssertion])
-
+  def be_divisor_of(number), do: {BeDivisorOfAssertion, number}	
 end
 ```
-So we registered the new assertion and create the helper `be_divisor_of` the helper should return `{:key, data}`. `:key` will be used to find registered assertion, and data will be send to it.
 So, now you can use the custom assertion inside your specs:
 ```elixir
 defmodule CustomAssertionSpec do
@@ -45,10 +40,4 @@ defmodule CustomAssertionSpec do
   it do: should_not be_divisor_of(5)
 end
 ```
-The `positive` value in `success_message` and `error_message` is `true` if you use `to` or `should` and equals `false` when you use `to_not` (`not_to`) or `should_not`.
-
-
-
-
-
-
+The `positive` value in `success_message` and in `error_message` is `true` if you use `to` or `should` and equals `false` when you use `to_not` (`not_to`) or `should_not`.
