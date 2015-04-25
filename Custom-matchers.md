@@ -9,7 +9,7 @@ defmodule BeDivisorOfAssertion do
 
   defp match(subject, number) do
     result = rem(number, subject)
-    {result == 0, , result}
+    {result == 0, result}
   end
 
   defp success_message(subject, number, _result, positive) do
